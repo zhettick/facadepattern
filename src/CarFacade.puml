@@ -1,0 +1,63 @@
+@startuml
+class Client {
+  + main()
+}
+
+class CarFacade {
+  - EngineSystem engine
+  - NavigationSystem navigation
+  - MusicSystem music
+  - AirConditioningSystem ac
+  - SeatHeatingSystem seatHeating
+  - SecuritySystem security
+  + startTrip()
+  + stopTrip()
+}
+
+note right of CarFacade
+  Facade: provides a simple interface and controls the order of subsystem calls
+end note
+
+class EngineSystem {
+  + start()
+  + stop()
+}
+
+class NavigationSystem {
+  + enable()
+  + disable()
+}
+
+class MusicSystem {
+  + on()
+  + off()
+}
+
+class AirConditioningSystem {
+  + cool()
+  + off()
+}
+
+class SeatHeatingSystem {
+  + heat()
+  + off()
+}
+
+class SecuritySystem {
+  + unlock()
+  + lock()
+}
+
+note bottom
+  Subsystems: independent components that handle specific functionality
+end note
+
+Client --> CarFacade : uses
+CarFacade --> EngineSystem
+CarFacade --> NavigationSystem
+CarFacade --> MusicSystem
+CarFacade --> AirConditioningSystem
+CarFacade --> SeatHeatingSystem
+CarFacade --> SecuritySystem
+
+@enduml
